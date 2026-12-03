@@ -117,7 +117,7 @@ The public repository contains **aggregate outputs only**, not respondent microd
 
 EVS microdata unavailable; this is not full IVS. No demographic projection was applied; the forecast is national, not a population-reweighted cohort forecast. 2018 is 18 years before the target; no post-2018 observation of the target population is in the model. Missingness, possible response bias, sampling design, coding comparability and future structural change cannot all be quantified. The scenario envelope is not a calibrated forecast interval. All claims are associations or descriptive patterns, not political or other causal effects.
 
-The personal forecast is the first Git commit but was written after earlier AI-assisted planning and data acquisition, contrary to the required order. AI language editing is disclosed. [AI-use log](AI_log.md) records the work and the remaining missing exact prompts from a separate AI chat and any unavailable portions of the conversation. The student must review the final project and confirm the EVS exception with the instructor.
+The personal forecast is the first Git commit but was written after earlier AI-assisted planning and data acquisition, contrary to the required order. AI language editing is disclosed. [AI-use log](AI_log.md) records the work, with [main-chat prompts](AI_prompts.md) and [second-chat prompts transcribed from the supplied PDF](AI_prompts_secondary.md). The second chat's tier, exact message timestamps and unavailable attachment/reply contents are not verified. The student must review the final project and confirm the EVS exception with the instructor.
 
 ## References
 

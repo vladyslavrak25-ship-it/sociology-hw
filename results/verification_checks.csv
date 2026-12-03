@@ -1,0 +1,7 @@
+check,status
+survey totals and positive weights,pass
+2018 selection and 31 non-Muslim missing attendance,pass
+cohort effective n and decomposition identity,pass
+back-cast all dimensions and ordered scenario ranges,pass
+EVS microdata and blind holdout,not available
+raw-data end-to-end rerun in assistant environment,not run

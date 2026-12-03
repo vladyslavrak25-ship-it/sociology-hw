@@ -1,0 +1,13 @@
+year,sex_code,indicator,n,pct
+2011,1,monthly_attendance,764,58.68179167140409
+2011,1,daily_prayer,764,58.427435794148316
+2011,1,daily_prayer_no_monthly_attendance,764,14.286624095428907
+2011,2,monthly_attendance,810,16.508456150263005
+2011,2,daily_prayer,810,69.764603048627
+2011,2,daily_prayer_no_monthly_attendance,810,55.71546148241363
+2018,1,monthly_attendance,1118,64.40071556350627
+2018,1,daily_prayer,1118,54.38282647584973
+2018,1,daily_prayer_no_monthly_attendance,1118,9.30232558139535
+2018,2,monthly_attendance,1073,18.732525629077355
+2018,2,daily_prayer,1073,59.55265610438024
+2018,2,daily_prayer_no_monthly_attendance,1073,45.75955265610438

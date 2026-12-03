@@ -1,0 +1,13 @@
+*.dta
+*.sav
+*.zsav
+*.rds
+*.RData
+*.zip
+*.pyc
+__pycache__/
+.venv/
+audit_results*/
+diagnostic_results/
+legacy_results/
+data/raw/

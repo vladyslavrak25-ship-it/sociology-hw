@@ -1,0 +1,8 @@
+F025_code,n_all,n_adult,complete,missing_belief,missing_attendance,both_missing
+-5,1,1,0,1,1,1
+-2,10,10,0,0,10,0
+-1,7,7,0,1,7,1
+0,29,29,0,2,29,2
+3,1,1,0,0,1,0
+5,2366,2365,2206,18,147,6
+9,1,1,0,0,1,0

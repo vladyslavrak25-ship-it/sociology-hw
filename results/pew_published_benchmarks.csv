@@ -1,0 +1,5 @@
+source,fieldwork_year,population,item,indicator,threshold,published_percent,source_page,calculation
+Pew World's Muslims,2011,Muslim adults in Turkey,Q34,mosque attendance,at least weekly,44,130,19+25
+Pew World's Muslims,2011,Muslim adults in Turkey,Q34,mosque attendance,at least monthly,51,130,19+25+7
+Pew World's Muslims,2011,Muslim adults in Turkey,Q61,prayer outside religious services,at least weekly,77,153,43+17+11+6
+Pew World's Muslims,2011,Muslim adults in Turkey,Q61,prayer outside religious services,at least monthly,84,153,43+17+11+6+7

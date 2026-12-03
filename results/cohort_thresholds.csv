@@ -1,0 +1,7 @@
+indicator,threshold,eligible_cells,total_nonempty_cells
+believing,50,17,25
+believing,100,15,25
+belonging,50,16,24
+belonging,100,13,24
+attendance,50,28,40
+attendance,100,24,40

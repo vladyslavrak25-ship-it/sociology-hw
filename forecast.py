@@ -1,5 +1,6 @@
-"""WVS-only national scenario forecasts; standard library; no microdata required.
-Run: python forecast.py [--input results/wave_summary.csv] [--out results]
+"""PRELIMINARY HISTORICAL VERSION — use final_analysis.js for final results.
+WVS-only national scenario forecasts; standard library; no microdata required.
+Run: python forecast.py [--input results/wave_summary.csv] [--out legacy_results]
 No prayer forecast. The 2018 holdout was already descriptively inspected,
 so this is a retrospective pseudo-out-of-sample test, not blind validation.
 """
@@ -31,7 +32,7 @@ def write(path, rows):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, default=Path("results/wave_summary.csv"))
-    p.add_argument("--out", type=Path, default=Path("results"))
+    p.add_argument("--out", type=Path, default=Path("legacy_results"))
     args=p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     with args.input.open(encoding="utf-8-sig", newline="") as f:

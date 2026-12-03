@@ -1,0 +1,404 @@
+{
+  "S001": {
+    "available": true,
+    "original_name": "S001",
+    "label": "Study",
+    "value_labels": {
+      "2": "wvs"
+    }
+  },
+  "S002": {
+    "available": true,
+    "original_name": "s002",
+    "label": "WVS-wave",
+    "value_labels": {
+      "1": "1981-1984",
+      "2": "1989-1993",
+      "3": "1994-1998",
+      "4": "1999-2004",
+      "5": "2005-2009",
+      "6": "2010-2014",
+      "7": "2017-2022"
+    }
+  },
+  "S002EVS": {
+    "available": false,
+    "original_name": null,
+    "label": null,
+    "value_labels": {}
+  },
+  "S002VS": {
+    "available": true,
+    "original_name": "S002VS",
+    "label": "Chronology of EVS-WVS waves",
+    "value_labels": {
+      "1": "1981-1984",
+      "2": "1989-1993",
+      "3": "1994-1998",
+      "4": "1999-2004",
+      "5": "2005-2009",
+      "6": "2010-2014",
+      "7": "2017-2022"
+    }
+  },
+  "S003": {
+    "available": true,
+    "original_name": "S003",
+    "label": "Country (ISO 3166-1 Numeric code)",
+    "value_labels": {
+      "8": "Albania",
+      "12": "Algeria",
+      "20": "Andorra",
+      "31": "Azerbaijan",
+      "32": "Argentina",
+      "36": "Australia",
+      "50": "Bangladesh",
+      "51": "Armenia",
+      "68": "Bolivia",
+      "70": "Bosnia Herzegovina",
+      "76": "Brazil",
+      "100": "Bulgaria",
+      "104": "Myanmar",
+      "112": "Belarus",
+      "124": "Canada",
+      "152": "Chile",
+      "156": "China",
+      "158": "Taiwan ROC",
+      "170": "Colombia",
+      "191": "Croatia",
+      "196": "Cyprus",
+      "203": "Czechia",
+      "214": "Dominican Rep.",
+      "218": "Ecuador",
+      "222": "El Salvador",
+      "231": "Ethiopia",
+      "233": "Estonia",
+      "246": "Finland",
+      "250": "France",
+      "268": "Georgia",
+      "275": "Palestine",
+      "276": "Germany",
+      "288": "Ghana",
+      "300": "Greece",
+      "320": "Guatemala",
+      "332": "Haiti",
+      "344": "Hong Kong SAR",
+      "348": "Hungary",
+      "356": "India",
+      "360": "Indonesia",
+      "364": "Iran",
+      "368": "Iraq",
+      "376": "Israel",
+      "380": "Italy",
+      "392": "Japan",
+      "398": "Kazakhstan",
+      "400": "Jordan",
+      "404": "Kenya",
+      "410": "South Korea",
+      "414": "Kuwait",
+      "417": "Kyrgyzstan",
+      "422": "Lebanon",
+      "428": "Latvia",
+      "434": "Libya",
+      "440": "Lithuania",
+      "446": "Macau SAR",
+      "458": "Malaysia",
+      "462": "Maldives",
+      "466": "Mali",
+      "484": "Mexico",
+      "496": "Mongolia",
+      "498": "Moldova",
+      "499": "Montenegro",
+      "504": "Morocco",
+      "528": "Netherlands",
+      "554": "New Zealand",
+      "558": "Nicaragua",
+      "566": "Nigeria",
+      "578": "Norway",
+      "586": "Pakistan",
+      "604": "Peru",
+      "608": "Philippines",
+      "616": "Poland",
+      "630": "Puerto Rico",
+      "634": "Qatar",
+      "642": "Romania",
+      "643": "Russia",
+      "646": "Rwanda",
+      "682": "Saudi Arabia",
+      "688": "Serbia",
+      "702": "Singapore",
+      "703": "Slovakia",
+      "704": "Vietnam",
+      "705": "Slovenia",
+      "710": "South Africa",
+      "716": "Zimbabwe",
+      "724": "Spain",
+      "752": "Sweden",
+      "756": "Switzerland",
+      "762": "Tajikistan",
+      "764": "Thailand",
+      "780": "Trinidad and Tobago",
+      "788": "Tunisia",
+      "792": "Turkey",
+      "800": "Uganda",
+      "804": "Ukraine",
+      "807": "North Macedonia",
+      "818": "Egypt",
+      "826": "United Kingdom",
+      "834": "Tanzania",
+      "840": "United States",
+      "854": "Burkina Faso",
+      "858": "Uruguay",
+      "860": "Uzbekistan",
+      "862": "Venezuela",
+      "887": "Yemen",
+      "894": "Zambia",
+      "909": "Northern Ireland"
+    }
+  },
+  "S006": {
+    "available": true,
+    "original_name": "S006",
+    "label": "Original respondent number",
+    "value_labels": {}
+  },
+  "S007_01": {
+    "available": true,
+    "original_name": "S007_01",
+    "label": "Unified respondent number (EVS/WVS)",
+    "value_labels": {}
+  },
+  "S020": {
+    "available": true,
+    "original_name": "S020",
+    "label": "Year survey",
+    "value_labels": {
+      "1981": "1981",
+      "1982": "1982",
+      "1984": "1984",
+      "1989": "1989",
+      "1990": "1990",
+      "1991": "1991",
+      "1995": "1995",
+      "1996": "1996",
+      "1997": "1997",
+      "1998": "1998",
+      "1999": "1999",
+      "2000": "2000",
+      "2001": "2001",
+      "2002": "2002",
+      "2003": "2003",
+      "2004": "2004",
+      "2005": "2005",
+      "2006": "2006",
+      "2007": "2007",
+      "2008": "2008",
+      "2009": "2009",
+      "2010": "2010",
+      "2011": "2011",
+      "2012": "2012",
+      "2013": "2013",
+      "2014": "2014",
+      "2016": "2016",
+      "2017": "2017",
+      "2018": "2018",
+      "2019": "2019",
+      "2020": "2020",
+      "2021": "2021",
+      "2022": "2022",
+      "2023": "2023"
+    }
+  },
+  "S021": {
+    "available": true,
+    "original_name": "S021",
+    "label": "Country - wave - study - set - year",
+    "value_labels": {
+      "803211998": "Albania [1998]",
+      "804212002": "Albania  [2002]",
+      "1204212002": "Algeria [2002]",
+      "1206212014": "Algeria [2014]",
+      "2005212005": "Andorra [2005]",
+      "2007212018": "Andorra [2018]"
+    }
+  },
+  "S017": {
+    "available": true,
+    "original_name": "S017",
+    "label": "Weight",
+    "value_labels": {
+      "1": "No weighting"
+    }
+  },
+  "S018": {
+    "available": true,
+    "original_name": "S018",
+    "label": "Equilibrated weight-1000",
+    "value_labels": {}
+  },
+  "X001": {
+    "available": true,
+    "original_name": "X001",
+    "label": "Sex",
+    "value_labels": {
+      "1": "Male",
+      "2": "Female",
+      "-5": "Missing; Unknown",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "X002": {
+    "available": true,
+    "original_name": "X002",
+    "label": "Year of birth",
+    "value_labels": {
+      "-5": "Missing; Unknown",
+      "-4": "Not asked in survey",
+      "-3": "Not applicable",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "X003": {
+    "available": true,
+    "original_name": "X003",
+    "label": "Age",
+    "value_labels": {
+      "-5": "Missing; Unknown",
+      "-4": "Not asked in survey",
+      "-3": "Not applicable",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "F024": {
+    "available": true,
+    "original_name": "F024",
+    "label": "Belong to religious denomination",
+    "value_labels": {
+      "0": "No",
+      "1": "Yes",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "F025": {
+    "available": true,
+    "original_name": "F025",
+    "label": "Religious denomination (major groups)",
+    "value_labels": {
+      "0": "Do not belong to a denomination",
+      "1": "Roman Catholic",
+      "2": "Protestant",
+      "3": "Orthodox (Russian/Greek/etc.)",
+      "4": "Jew",
+      "5": "Muslim",
+      "6": "Hindu",
+      "7": "Buddhist",
+      "8": "Other Christian (Evangelical/Pentecostal/Fee church/etc.)",
+      "9": "Other",
+      "-5": "Other missing; Multiple answers Mail (EVS)",
+      "-2": "No answer/refused",
+      "-1": "Don't know"
+    }
+  },
+  "F028": {
+    "available": true,
+    "original_name": "F028",
+    "label": "How often do you attend religious services",
+    "value_labels": {
+      "1": "More than once a week",
+      "2": "Once a week",
+      "3": "Once a month",
+      "4": "Only on special holy days/Christmas/Easter days",
+      "5": "Other specific holy days",
+      "6": "Once a year",
+      "7": "Less often",
+      "8": "Never practically never",
+      "-5": "Missing; Unknown",
+      "-3": "Not applicable",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "F050": {
+    "available": true,
+    "original_name": "F050",
+    "label": "Believe in: God",
+    "value_labels": {
+      "0": "No",
+      "1": "Yes",
+      "-5": "Missing; Unknown",
+      "-3": "Not applicable",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "F066": {
+    "available": true,
+    "original_name": "F066",
+    "label": "Pray to God outside of religious services (i)",
+    "value_labels": {
+      "1": "Every day",
+      "2": "More than once a week",
+      "3": "Once a week",
+      "4": "At least once a month",
+      "5": "Several times a year",
+      "6": "Less often",
+      "7": "Never",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "F028B": {
+    "available": true,
+    "original_name": "F028B",
+    "label": "How often to you pray",
+    "value_labels": {
+      "1": "Several times a day",
+      "2": "Once a day",
+      "3": "Several times each week",
+      "4": "Only when attending religious services",
+      "5": "Only on special holy days/Christmas/Easter days",
+      "6": "Once a year",
+      "7": "Less often",
+      "8": "Never practically never",
+      "-5": "Missing;Unknown",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "F034": {
+    "available": true,
+    "original_name": "F034",
+    "label": "Religious person",
+    "value_labels": {
+      "1": "A religious person",
+      "2": "Not a religious person",
+      "3": "A convinced atheist",
+      "-5": "other missing",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  },
+  "F063": {
+    "available": true,
+    "original_name": "F063",
+    "label": "How important is God in your life",
+    "value_labels": {
+      "1": "Not at all important",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "Very important",
+      "-2": "No answer",
+      "-1": "Don't know"
+    }
+  }
+}

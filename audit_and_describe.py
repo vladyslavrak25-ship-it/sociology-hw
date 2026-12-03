@@ -98,11 +98,35 @@ def main():
     write(raw, out, "raw_code_counts")
     report = []
     df["believing"] = binary(df, docs, "F050", "yesno", report)
-    df["belonging"] = binary(df, docs, "F024", "yesno", report)
+    df["belonging_direct"] = binary(df, docs, "F024", "yesno", report)
+    # F024 is structurally missing for all Turkish WVS waves in v4.1.
+    # F025 measures declared denomination, not formal membership.
+    denomination = labels(docs, "F025")
+    expected = set(range(10))
+    if not expected.issubset(denomination) or "not belong" not in denomination[0]:
+        raise ValueError("F025 denomination labels do not match the audited WVS dictionary.")
+    affiliation_mapping = {float(k): int(k != 0) for k in expected}
+    x = num(df, "F025")
+    df["belonging"] = x.map(affiliation_mapping)
+    report.append({"variable":"F025","kind":"declared_affiliation_proxy",
+                   "mapping":str(affiliation_mapping),"n_mapped":int(df.belonging.notna().sum()),
+                   "n_nonnegative_unmapped":int(((x>=0)&df.belonging.isna()).sum()),
+                   "status":"provisional; 1990 unusable; 1996 sensitivity only; 2001 verify absence of zero category"})
     df["muslim"] = binary(df, docs, "F025", "muslim", report)
     df["attendance"] = binary(df, docs, "F028", "attendance", report)
     df["prayer"] = binary(df, docs, "F066", "prayer", report)
-    # F028B is not substituted automatically: wording and coding must be checked.
+    # General daily prayer is NOT the same as private prayer outside services.
+    # F028B is available in 2011 and 2018. Keep it distinct from F066.
+    prayer_labels = labels(docs, "F028B")
+    if prayer_labels.get(1.0) != "several times a day" or prayer_labels.get(2.0) != "once a day" or not set(range(1,9)).issubset(prayer_labels):
+        raise ValueError("F028B labels do not match audited WVS v4.1 dictionary.")
+    daily_mapping = {float(k): int(k <= 2) for k in range(1,9)}
+    x = num(df, "F028B")
+    df["daily_prayer"] = x.map(daily_mapping)
+    report.append({"variable":"F028B","kind":"daily_prayer_any_setting",
+                   "mapping":str(daily_mapping),"n_mapped":int(df.daily_prayer.notna().sum()),
+                   "n_nonnegative_unmapped":int(((x>=0)&df.daily_prayer.isna()).sum()),
+                   "status":"provisional; not necessarily private; 2011 and 2018 only"})
     w = num(df, "S017")
     df["w"] = w.where(np.isfinite(w) & (w > 0))
     report.append({"variable":"S017", "kind":"weight", "mapping":"positive finite only",
@@ -113,11 +137,11 @@ def main():
     plausible = birth.between(1850,2022) & (year-birth-age).abs().le(1)
     df["cohort"] = (birth // 10 * 10).where(adult & plausible)
     df = df.loc[adult].copy()
-    dims = ["believing","belonging","attendance","muslim","prayer"]
+    dims = ["believing","belonging","attendance","muslim","prayer","daily_prayer","belonging_direct"]
     waves, cohorts, profiles, gender, muslim_profiles = [], [], [], [], []
     for key, g in df.groupby(keys, dropna=False):
         key = key if isinstance(key, tuple) else (key,)
-        tag = {**dict(zip(keys,key)), "exclude_1996_main":bool(key[0] == 1996)}
+        tag = {**dict(zip(keys,key)), "exclude_1996_main":bool(key[0] == 1996), "affiliation_1990_unusable":bool(key[0] == 1990), "affiliation_2001_review":bool(key[0] == 2001)}
         for v in dims:
             waves.append({**tag,"indicator":v,**rates(g,v)})
         groups = [("all",g)] + list(g.groupby("cohort",dropna=True))
@@ -142,11 +166,11 @@ def main():
                     # Some pyreadstat versions use integer keys; consult normalized labels.
                     if labels(docs,"X001").get(float(sex)) not in ("male","female","man","woman"):
                         continue
-                paired = k.dropna(subset=["attendance","prayer","w"]).copy()
+                paired = k.dropna(subset=["attendance","daily_prayer","w"]).copy()
                 if paired.empty:
                     continue
-                paired["prays_not_attends"] = ((paired.prayer==1)&(paired.attendance==0)).astype(int)
-                for v in ("attendance","prayer","prays_not_attends"):
+                paired["daily_prayer_no_monthly_attendance"] = ((paired.daily_prayer==1)&(paired.attendance==0)).astype(int)
+                for v in ("attendance","daily_prayer","daily_prayer_no_monthly_attendance"):
                     gender.append({**tag,"cohort":cohort,"sex_code":sex,"indicator":v,**rates(paired,v)})
     for name, rows in [("wave_summary_provisional",waves),("cohort_summary_provisional",cohorts),
                        ("profiles_provisional",profiles),("muslim_profiles_provisional",muslim_profiles),
@@ -154,7 +178,7 @@ def main():
         write(rows,out,name)
     print("Completed local audit and provisional descriptive tables:",out.resolve())
     print("Check mapping_report, raw_code_counts, weights, missingness and small cells.")
-    print("1996 is flagged, not deleted. No models, forecasts or EVS merge.")
+    print("1996 flagged; affiliation 1990 unusable, 2001 review. No models, forecasts or EVS merge.")
 
 if __name__ == "__main__":
     main()

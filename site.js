@@ -34,7 +34,7 @@ function axes(s,xt,yt,x,y,x0,x1,y0,y1){
  for(const t of yt){s.body+=line(x0,y(t),x1,y(t),'class="grid"')+text(x0-7,y(t)+4,t+"%",'class="axis" text-anchor="end"');}
  for(const t of xt)s.body+=text(x(t),y1+22,t,'class="axis" text-anchor="middle"');
 }
-function history(){let selected=$("history-dim").value,show=$("flagged").checked,ks=selected==="all"?dims:[selected];
+function drawHistory(){let selected=$("history-dim").value,show=$("flagged").checked,ks=selected==="all"?dims:[selected];
  let rows=D.wave_summary.filter(r=>ks.includes(r.indicator)&&r.pct!==""&&(mainYears[r.indicator].includes(+r.S020)||show&&(+r.S020===1996||(+r.S020===2001&&["belonging","muslim"].includes(r.indicator)))));
  let s=base("history-chart",320,"Observed WVS values by year"),L=42,R=22,T=25,B=278,x=v=>L+(s.w-L-R)*(v-1990)/28,y=p=>B-(B-T)*p/100;
  axes(s,[1990,1996,2001,2007,2011,2018],[0,25,50,75,100],x,y,L,s.w-R,T,B);
@@ -89,7 +89,7 @@ function forecast(){let s=base("scenario-chart",320,"2018 observations and selec
 }
 function ranges(){let k=$("range-dim").value,r=D.forecast_2036.find(q=>q.indicator===k),s=base("range-chart",210,"Scenario envelope construction for "+names[k]),L=21,R=23,x=p=>L+(s.w-L-R)*p/100,c=color(k);
  const bands=[["Candidate forecasts",+r.candidate_min_pct,+r.candidate_max_pct],["With historical error",Math.max(0,+r.candidate_min_pct-+r.backcast_stress_pp),Math.min(100,+r.candidate_max_pct+ +r.backcast_stress_pp)],["Final: add missingness shifts",+r.lower_scenario_pct,+r.upper_scenario_pct]];
- for(const [i,[label,a,b]] of bands.entries()){let y=36+i*55;s.body+=text(3,y-14,label,'font-size="13" font-weight="700"')+text(s.w-3,y-14,fmt(a,1)+"–"+pct(b),'text-anchor="end" class="axis"')+line(x(0),y,x(100),y,'stroke="var(--grid)" stroke-width="8" stroke-linecap="round"')+bar(x(a),y-6,x(b)-x(a),12,c,label+": "+pct(a,2)+" to "+pct(b,2));}
+ for(const [i,[label,a,b]] of bands.entries()){let y=36+i*55;s.body+=text(3,y-14,label,'font-size="' +(s.w<480?11:13)+'" font-weight="700"')+text(s.w-3,y-14,fmt(a,1)+"–"+pct(b),'text-anchor="end" class="axis"')+line(x(0),y,x(100),y,'stroke="var(--grid)" stroke-width="8" stroke-linecap="round"')+bar(x(a),y-6,x(b)-x(a),12,c,label+": "+pct(a,2)+" to "+pct(b,2));}
  for(const p of [0,25,50,75,100])s.body+=text(x(p),200,p+"%",'class="axis" text-anchor="middle"');finish(s);
  $("range-formula").textContent="Lower = max(0, "+fmt(r.candidate_min_pct,3)+" − "+fmt(r.backcast_stress_pp,3)+" − "+fmt(r.missing_lower_shift_pp,3)+") = "+pct(r.lower_scenario_pct,2)+". Upper = min(100, "+fmt(r.candidate_max_pct,3)+" + "+fmt(r.backcast_stress_pp,3)+" + "+fmt(r.missing_upper_shift_pp,3)+") = "+pct(r.upper_scenario_pct,2)+".";
  table("range-table",["Component","Value"],[["Candidate minimum",pct(r.candidate_min_pct,3)],["Candidate maximum",pct(r.candidate_max_pct,3)],["Maximum back-cast absolute error",fmt(r.backcast_stress_pp,3)+" pp"],["Missingness downward shift",fmt(r.missing_lower_shift_pp,3)+" pp"],["Missingness upward shift",fmt(r.missing_upper_shift_pp,3)+" pp"],["2018 valid / positive / missing N",[r.latest_valid_n,r.latest_yes_n,r.latest_missing_n].map(int).join(" / ")],["2018 all-adult extreme bounds",pct(r.latest_all_adults_lower_pct,2)+" – "+pct(r.latest_all_adults_upper_pct,2)],["Unclipped lower / upper",pct(r.unclipped_lower_pct,3)+" / "+pct(r.unclipped_upper_pct,3)],["Final lower / upper",pct(r.lower_scenario_pct,2)+" / "+pct(r.upper_scenario_pct,2)]]);
@@ -107,7 +107,7 @@ function staticData(){
  let g=D.gender_gaps.find(r=>r.year==="2018"&&r.indicator==="monthly_attendance"),pr=D.gender_gaps.find(r=>r.year==="2018"&&r.indicator==="daily_prayer");
  $("gender-finding").textContent="In 2018, men led monthly attendance by "+fmt(g.male_minus_female_pp,1)+" points, while women led daily prayer by "+fmt(-pr.male_minus_female_pp,1)+" points.";
 }
-function render(){history();cohort();decomp();gender();back();forecast();ranges();}
+function render(){drawHistory();cohort();decomp();gender();back();forecast();ranges();}
 async function init(){
  try{const a=await Promise.all(files.map(async k=>{let r=await fetch("results/"+k+".csv");if(!r.ok)throw Error(k+" ("+r.status+")");return [k,parseCSV(await r.text())];}));D=Object.fromEntries(a);staticData();chooseCohort();profiles();render();ready=true;$("load-status").textContent="";}
  catch(e){$("load-status").textContent="Interactive data could not be loaded: "+e.message+". Use GitHub Pages or a local HTTP server; the repository retains all source tables.";console.error(e);}
@@ -119,7 +119,7 @@ function setup(){
  $("theme").addEventListener("click",()=>{const a=["auto","light","dark"];setTheme(a[(a.indexOf($("theme").dataset.theme)+1)%3]);});
  $("print").addEventListener("click",()=>window.print());let previouslyOpen=[];window.addEventListener("beforeprint",()=>{previouslyOpen=[...document.querySelectorAll("details")].filter(d=>d.open);document.querySelectorAll("details").forEach(d=>d.open=true);});window.addEventListener("afterprint",()=>document.querySelectorAll("details").forEach(d=>d.open=previouslyOpen.includes(d)));
  const listen=(id,fn)=>$(id).addEventListener("change",()=>{if(ready)fn()});
- listen("history-dim",history);listen("flagged",history);listen("cohort-dim",chooseCohort);listen("cohort-view",chooseCohort);listen("cohort-choice",cohort);listen("threshold",cohort);listen("grouping",decomp);listen("gender-year",gender);listen("range-dim",ranges);
+ listen("history-dim",drawHistory);listen("flagged",drawHistory);listen("cohort-dim",chooseCohort);listen("cohort-view",chooseCohort);listen("cohort-choice",cohort);listen("threshold",cohort);listen("grouping",decomp);listen("gender-year",gender);listen("range-dim",ranges);
  $("scenario-controls").addEventListener("click",e=>{let b=e.target.closest("[data-scenario]");if(b&&ready){scenario=b.dataset.scenario;forecast();}});
  const tip=$("tooltip");function show(el,x,y){tip.textContent=el.dataset.tip;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(4,Math.min(innerWidth-r.width-4,x+12))+"px";tip.style.top=Math.max(4,Math.min(innerHeight-r.height-4,y+12))+"px";}
  document.addEventListener("pointerover",e=>{let a=e.target.closest("[data-tip]");if(a)show(a,e.clientX,e.clientY);});document.addEventListener("pointerout",e=>{if(e.target.closest("[data-tip]"))tip.hidden=true;});document.addEventListener("focusin",e=>{let a=e.target.closest("[data-tip]");if(a){let r=a.getBoundingClientRect();show(a,r.left,r.bottom);}});document.addEventListener("focusout",e=>{if(e.target.closest("[data-tip]"))tip.hidden=true;});document.addEventListener("click",e=>{let a=e.target.closest("[data-tip]");if(a)show(a,e.clientX,e.clientY);else tip.hidden=true;});document.addEventListener("keydown",e=>{if(e.key==="Escape")tip.hidden=true;});

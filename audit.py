@@ -8,7 +8,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pyreadstat
 
 FIELDS = ("S001 S002 S002EVS S002VS S003 S006 S007_01 S020 S021 "
           "S017 S018 X001 X002 X003 F024 F025 F028 F050 F066 F028B F034 F063").split()
@@ -16,33 +15,60 @@ ITEMS = "F024 F025 F028 F050 F066 F028B F034 F063".split()
 
 
 def load(path, source, out):
-    _, meta = pyreadstat.read_dta(str(path), metadataonly=True)
-    lookup = {name.upper(): name for name in meta.column_names}
-    required = {"S003", "S020", "X001", "X002", "X003"}
-    if required - lookup.keys():
-        raise ValueError(f"{source}: missing required columns: {required - lookup.keys()}")
-    selected = [lookup[v] for v in FIELDS if v in lookup]
-    docs = {}
-    for v in FIELDS:
-        name = lookup.get(v)
-        docs[v] = {
-            "available": name is not None,
-            "original_name": name,
-            "label": meta.column_names_to_labels.get(name),
-            "value_labels": meta.variable_value_labels.get(name, {}),
-        }
-    (out / f"{source}_metadata.json").write_text(
-        json.dumps(docs, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
-    )
-    parts = []
-    for chunk, _ in pyreadstat.read_file_in_chunks(
-        pyreadstat.read_dta, str(path), chunksize=50000, usecols=selected
-    ):
-        chunk.columns = chunk.columns.str.upper()
-        parts.append(chunk.loc[pd.to_numeric(chunk["S003"], errors="coerce") == 792].copy())
-    df = pd.concat(parts, ignore_index=True)
-    if df.empty:
+    # pandas reads Stata directly; no pyreadstat or optional DLL required.
+    print(f"Opening {source}: {path}", flush=True)
+    with pd.read_stata(path, iterator=True, convert_categoricals=False,
+                       convert_dates=False) as reader:
+        variable_labels = reader.variable_labels()
+        value_tables = reader.value_labels()
+        lookup = {name.upper(): name for name in variable_labels}
+        required = {"S003", "S020", "X001", "X002", "X003"}
+        if required - lookup.keys():
+            raise ValueError(f"{source}: missing required columns: {required - lookup.keys()}")
+        selected = [lookup[v] for v in FIELDS if v in lookup]
+        # Stata stores label-table names separately from variable names.
+        varlist = getattr(reader, "_varlist", getattr(reader, "varlist", None))
+        lbllist = getattr(reader, "_lbllist", getattr(reader, "lbllist", None))
+        if varlist is None or lbllist is None:
+            raise RuntimeError("Cannot verify Stata value-label associations in this pandas version.")
+        associations = dict(zip(varlist, lbllist))
+        docs = {}
+        for v in FIELDS:
+            name = lookup.get(v)
+            docs[v] = {
+                "available": name is not None,
+                "original_name": name,
+                "label": variable_labels.get(name),
+                "value_labels": value_tables.get(associations.get(name), {}),
+            }
+        (out / f"{source}_metadata.json").write_text(
+            json.dumps(docs, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
+        )
+
+        parts = []
+        scanned = 0
+        kept = 0
+        while True:
+            try:
+                chunk = reader.read(nrows=5000, columns=selected,
+                                    convert_categoricals=False, convert_dates=False)
+            except StopIteration:
+                break
+            if chunk.empty:
+                break
+            scanned += len(chunk)
+            chunk.columns = chunk.columns.str.upper()
+            turkey = chunk.loc[pd.to_numeric(chunk["S003"], errors="coerce") == 792].copy()
+            if not turkey.empty:
+                parts.append(turkey)
+                kept += len(turkey)
+            if scanned % 50000 == 0:
+                print(f"{source}: scanned {scanned:,}; Türkiye {kept:,}", flush=True)
+
+    if not parts:
         raise ValueError(f"{source}: no Türkiye records (ISO 792)")
+    df = pd.concat(parts, ignore_index=True)
+    print(f"{source}: loaded {len(df):,} Türkiye records", flush=True)
     return df, docs
 
 

@@ -39,7 +39,7 @@ def load(path, source, out):
                 "available": name is not None,
                 "original_name": name,
                 "label": variable_labels.get(name),
-                "value_labels": value_tables.get(associations.get(name), {}),
+                "value_labels": {str(k.item() if isinstance(k, np.generic) else k): str(vv) for k, vv in value_tables.get(associations.get(name), {}).items()},
             }
         (out / f"{source}_metadata.json").write_text(
             json.dumps(docs, ensure_ascii=False, indent=2, default=str), encoding="utf-8"

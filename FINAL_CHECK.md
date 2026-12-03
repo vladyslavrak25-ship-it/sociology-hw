@@ -18,7 +18,7 @@ This is an internal reproducibility and compliance check, not an independent ins
 | Graphs | Present | Five SVG charts generated from the archived data, not synthetic results |
 | Final aggregate reproducibility | Verified | All 13 derived CSVs and 5 SVGs matched byte-for-byte after re-reading final_analysis.js and its nine input CSVs from GitHub and executing the computation function again |
 | Full end-to-end raw-data rerun | Not independently verified | Original local Python runs were successful; assistant Python/container unavailable. Node CLI wrapper not run in assistant environment; only the pure function was run |
-| AI-use log | Present, incomplete across tools | AI_log.md and AI_prompts.md; separate AI chat's exact prompts/tool/tier/date missing, student should supply them and compare transcript to chat history |
+| AI-use log | Both available conversations documented | AI_log.md, AI_prompts.md and AI_prompts_secondary.md; second-chat tier and exact timestamps unverified, missing PDF attachment/reply contents not reconstructed |
 | Email submission | Not performed | Student must send new email with repository URL using instructor's exact instructions |
 
 No new raw microdata were uploaded to the repository during this work. Final result claims are conditional on archived aggregate data, and the scenario bounds are not confidence intervals. An independent review can now assess the documented departures and the substantive results.

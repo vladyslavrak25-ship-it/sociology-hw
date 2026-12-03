@@ -1,6 +1,10 @@
 # Religion in Türkiye, 2036
 ### Believing, belonging and practice across generations
 
+> **Read the interactive research article:** [Religion in Türkiye, 2036](https://vladyslavrak25-ship-it.github.io/sociology-hw/) (GitHub Pages address; the repository owner must enable publishing from `main` / `(root)` if not already enabled). [Site source](index.html) · [Presentation and test notes](SITE_CHECK.md).
+>
+> Local preview: from the repository root run `python -m http.server 8000` and open `http://localhost:8000/`. No JavaScript packages or build step are needed. Opening the HTML directly as a local file may block CSV loading.
+
 **Research question:** What might religion in Türkiye look like in 2036, and how do belief, declared religious affiliation and public practice relate to one another?
 
 **Main conclusion:** The three dimensions do not necessarily move together. Declared affiliation is relatively stable in the admissible WVS waves, while belief and daily prayer fell between 2011 and 2018 and monthly service attendance rose. The gender comparison demonstrates why public attendance alone cannot represent religious practice as a whole.
